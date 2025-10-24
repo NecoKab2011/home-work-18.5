@@ -1,12 +1,18 @@
+import { useContext } from "react";
 import { Input } from "./Filter";
+import { ContactsContext } from "../../context/ContactsContext.jsx";
 
-const Filter = ({ value, onChange }) => (
-  <Input
-    type="text"
-    value={value}
-    onChange={onChange}
-    placeholder="Find contacts by name"
-  />
-);
+const Filter = () => {
+  const { filter, changeFilter } = useContext(ContactsContext);
+
+  return (
+    <Input
+      type="text"
+      value={filter}
+      onChange={changeFilter}
+      placeholder="Find contacts by name"
+    />
+  );
+};
 
 export default Filter;

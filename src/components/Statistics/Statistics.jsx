@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { List, Item } from "./Statistics.js";
 import { Notification } from "../Notification/Notification.jsx";
+import { FeedbackContext } from "../../context/FeedbackContext.jsx";
 
-export const Statistics = ({ good, neutral, bad, total, positivePercentage }) => {
+export const Statistics = () => {
+  const { good, neutral, bad, total, positivePercentage } = useContext(FeedbackContext);
+
   return (
     <>
       {total === 0 ? (

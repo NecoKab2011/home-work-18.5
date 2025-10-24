@@ -1,7 +1,9 @@
-import React, { useState } from "react";
-import { Form, Input, Btn } from "./ContactForm"
+import React, { useState, useContext } from "react";
+import { Form, Input, Btn } from "./ContactForm";
+import { ContactsContext } from "../../context/ContactsContext.jsx";
 
-const ContactForm = ({ onAddContact }) => {
+const ContactForm = () => {
+  const { addContact } = useContext(ContactsContext);
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
 
@@ -13,7 +15,7 @@ const ContactForm = ({ onAddContact }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onAddContact(name, number);
+    addContact(name, number);
     setName("");
     setNumber("");
   };
